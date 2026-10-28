@@ -45,3 +45,75 @@ def cetak_tabel(daftar_buku):
               f"{potong_teks(b['genre'], 15):<16}"
               f"{b['tahun_terbit']:<7}{penanda:<12}")
     print(garis)
+
+def tambah_buku(koleksi_buku):
+    print("\n--- TAMBAH BUKU BARU ---")
+    print("(ketik 'batal' kapan saja untuk kembali ke menu)")
+
+    while True:
+        kode = input_wajib("Kode buku    : ")
+        if kode is None:
+            print("Penambahan buku dibatalkan.")
+            return
+        if cari_by_kode(koleksi_buku, kode) is not None:
+            print(f"  [!] Kode buku '{kode}' sudah digunakan. Gunakan kode yang berbeda.")
+            continue
+        break
+
+    judul = input_wajib("Judul        : ")
+    if judul is None:
+            print("Penambahan buku dibatalkan.")
+            return
+
+    pengarang = input_wajib("Pengarang    : ")
+    if pengarang is None:
+            print("Penambahan buku dibatalkan.")
+            return
+
+    genre = input_wajib("Genre        : ")
+    if genre is None:
+            print("Penambahan buku dibatalkan.")
+            return
+
+    tahun_sekarang = datetime.now().year
+    while True:
+        tahun_str = input_wajib("Tahun terbit : ")
+        if tahun_str is None:
+            print("Penambahan buku dibatalkan.")
+            return
+        if not tahun_str.isdigit() or int(tahun_str) <= 0:
+                    print("  [!] Tahun terbit harus berupa angka bulat positif.")
+                    continue
+        tahun = int(tahun_str)
+        if tahun > tahun_sekarang:
+            print(f"  [!] Tahun terbit tidak boleh lebih besar dari tahun sekarang ({tahun_sekarang}).")
+            continue
+        break
+
+    buku_baru = {
+        "kode_buku": kode,
+        "judul": judul,
+        "pengarang": pengarang,
+        "genre": genre,
+        "tahun_terbit": tahun,
+        "status": "Tersedia",  
+    }
+    koleksi_buku.append(buku_baru)
+    print(f"\nBuku '{judul}' dengan kode {kode} berhasil ditambahkan ke koleksi.")
+
+def tampilkan_semua_buku(koleksi_buku):
+    print("\n--- DAFTAR SEMUA BUKU ---")
+    if len(koleksi_buku) == 0:
+        print("Belum ada buku dalam koleksi.")
+        return
+
+    cetak_tabel(koleksi_buku)
+    
+    jumlah_tersedia = 0
+    jumlah_dipinjam = 0
+    for b in koleksi_buku:
+        if b["status"] == "Tersedia":
+            jumlah_tersedia += 1
+        else:
+            jumlah_dipinjam += 1
+    print(f"Total buku: {len(koleksi_buku)} | Tersedia: {jumlah_tersedia} | Dipinjam: {jumlah_dipinjam}")
