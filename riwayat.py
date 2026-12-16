@@ -38,11 +38,13 @@ def ringkasan_buku(buku):
     """Ringkasan 'genre; tahun terbit' untuk nilai_lama / nilai_baru."""
     return f"{buku['genre']}; {buku['tahun_terbit']}"
 
-def catat_riwayat(aksi, kode_buku, judul, nilai_lama="-", nilai_baru="-"):
+def catat_riwayat(aksi, kode_buku, judul, nilai_lama="-", nilai_baru="-", aksi_dibatalkan="-"):
     """Catat satu aksi sebagai node baru di akhir riwayat.
     Dipanggil HANYA setelah aksi berhasil. Catatan lama tidak pernah diubah atau dihapus."""
     if aksi not in AKSI_VALID:
         raise ValueError(f"Aksi riwayat tidak dikenal: {aksi}")
+    if aksi == "UNDO" and aksi_dibatalkan not in AKSI_BISA_DIBATALKAN:
+        raise ValueError("Catatan UNDO harus mengisi aksi_dibatalkan")
 
     catatan = {
         "no_urut": daftar_riwayat.ukuran + 1,   
@@ -52,6 +54,8 @@ def catat_riwayat(aksi, kode_buku, judul, nilai_lama="-", nilai_baru="-"):
         "nilai_lama": nilai_lama,
         "nilai_baru": nilai_baru,
         "waktu": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "aksi_dibatalkan": aksi_dibatalkan,     
     }
+
     daftar_riwayat.insert_akhir(catatan)
     print("Riwayat tercatat.")
