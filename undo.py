@@ -1,3 +1,5 @@
+ # ---------- U1: class Stack (LIFO) ----------
+
 class Stack:
     """Stack buatan sendiri. Elemen terakhir di list = top (aksi paling baru)."""
  
@@ -24,3 +26,13 @@ class Stack:
  
     def size(self):
         return len(self._data)
+
+ # ---------- U2: Rekam Aksi Otomatis ----------
+ 
+def rekam_undo(aksi, kode_buku, data_pulih, posisi=None):
+    """Taruh satu entri ke stack undo. Dipanggil HANYA setelah aksi berhasil.
+    data_pulih: "-" (TAMBAH), status lama (PINJAM/KEMBALI), atau salinan dict buku (HAPUS)."""
+    entri = {"aksi": aksi, "kode_buku": kode_buku, "data_pulih": data_pulih}
+    if posisi is not None:
+        entri["posisi"] = posisi
+    stack_undo.append(entri)
