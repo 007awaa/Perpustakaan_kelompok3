@@ -25,7 +25,6 @@ def cetak_baris_riwayat(catatan):
           f"{potong_teks(catatan['nilai_baru'], 19):<20}")
  
  
-Ganti dengan:
 def kode_sama(kode_a, kode_b):
     """Cocokkan kode secara utuh dan tidak case sensitive (sama seperti cari_by_kode di F3)."""
     return kode_a.lower() == kode_b.lower()
@@ -94,4 +93,38 @@ def tampil_riwayat_per_buku():
         node = node.next
     print(GARIS)
 
+# ---------- R4: Riwayat Terbaru Lebih Dulu ----------
+ 
+def minta_jumlah_terbaru():
+    """Minta N sampai valid (angka bulat > 0). Return None jika petugas mengetik 'batal'."""
+    while True:
+        isi = input_wajib("Jumlah riwayat yang ditampilkan (N): ")
+        if isi is None:
+            return None
+        if not isi.isdecimal() or int(isi) <= 0:
+            print("  [!] N harus berupa angka bulat lebih dari 0.")
+            continue
+        return int(isi)
+ 
+ 
+def tampil_riwayat_terbaru():
+    print("\n--- RIWAYAT TERBARU ---")
+    if daftar_riwayat.tail is None:
+        print("Belum ada riwayat.")
+        return
+ 
+    n = minta_jumlah_terbaru()
+    if n is None:
+        return
+ 
+    # jika N melebihi jumlah catatan, tampilkan semuanya tanpa error
+    jumlah = min(n, daftar_riwayat.ukuran)
+    print(f"\nMenampilkan {jumlah} riwayat terbaru.")
+    cetak_header_tabel()
+    # mulai langsung dari tail lalu mundur lewat prev (tidak perlu berjalan dari head)
+    node = daftar_riwayat.tail
+    for _ in range(jumlah):
+        cetak_baris_riwayat(node.data)
+        node = node.prev
+    print(GARIS)
 
