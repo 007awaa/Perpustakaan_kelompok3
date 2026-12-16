@@ -1,7 +1,8 @@
 from buku import input_wajib, cari_by_kode, konfirmasi
+from inti import ubah_status, hapus_dari_koleksi
 from riwayat import catat_riwayat, ringkasan_buku
+from undo import rekam_undo
 import buku
-
 
 def update_status_buku(koleksi_buku):
     print("\n--- UPDATE STATUS BUKU ---")
@@ -32,11 +33,12 @@ def update_status_buku(koleksi_buku):
         kata_kerja = "dikembalikan"
 
     if konfirmasi(f"\nUbah status menjadi '{status_baru}'? (y/n): "):
-        buku["status"] = status_baru
+        ubah_status(buku, status_baru)
         print(f"Buku '{buku['judul']}' berhasil {kata_kerja}. "
               f"Status diubah: {status_lama} menjadi {status_baru}.")
         aksi = "PINJAM" if status_baru == "Dipinjam" else "KEMBALI"
         catat_riwayat(aksi, buku["kode_buku"], buku["judul"], status_lama, status_baru)   # Tahap 2 (R1)
+        rekam_undo(aksi, buku["kode_buku"], status_lama)                                   # Tahap 3 (U2)
 
     else:
         print("Perubahan status dibatalkan.")
@@ -69,9 +71,12 @@ def hapus_buku(koleksi_buku):
     print(f"Status    : {buku['status']}")
     
     if konfirmasi("\nYakin ingin menghapus buku ini? (y/n): "):
-        koleksi_buku.remove(buku)
+        catat_riwayat(aksi, buku["kode_buku"], buku["judul"], status_lama, status_baru)   # Tahap 2 (R1)
+        rekam_undo(aksi, buku["kode_buku"], status_lama)                                   # Tahap 3 (U2)
+
         print(f"Buku '{buku['judul']}' dengan kode {buku['kode_buku']} berhasil dihapus dari koleksi.")
         catat_riwayat("HAPUS", buku["kode_buku"], buku["judul"], ringkasan_buku(buku), "-")   # Tahap 2 (R1)
+        rekam_undo("HAPUS", buku["kode_buku"], salinan, posisi)                               # Tahap 3 (U2)
 
     else:
         print("Penghapusan dibatalkan.")
