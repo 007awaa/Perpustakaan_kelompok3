@@ -16,7 +16,6 @@ def tampilkan_menu():
     print("6. Hapus Buku")
     print("0. Keluar")
     print("-" * 40)
-
 def menu_utama():
     while True:
         tampilkan_menu()
