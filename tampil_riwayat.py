@@ -15,10 +15,18 @@ def cetak_header_tabel():
     print(GARIS)
  
  
+def label_aksi(catatan):
+    """Aksi UNDO ditampilkan bersama aksi yang dibatalkan, contoh: UNDO (HAPUS)."""
+    if catatan["aksi"] == "UNDO":
+        return f"UNDO ({catatan['aksi_dibatalkan']})"
+    return catatan["aksi"]
+ 
+ 
 def cetak_baris_riwayat(catatan):
+
     print(f"{catatan['no_urut']:<4}"
           f"{catatan['waktu']:<20}"
-          f"{catatan['aksi']:<16}"
+          f"{label_aksi(catatan):<16}"
           f"{potong_teks(catatan['kode_buku'], 7):<8}"
           f"{potong_teks(catatan['judul'], 21):<22}"
           f"{potong_teks(catatan['nilai_lama'], 19):<20}"
@@ -40,7 +48,8 @@ def tampil_semua_riwayat():
         return
  
     jumlah_tambah = jumlah_pinjam = jumlah_kembali = jumlah_hapus = 0
- 
+    jumlah_undo = 0
+
     cetak_header_tabel()
     # traversal dari head (paling lama) sampai ujung (paling baru)
     node = daftar_riwayat.head
@@ -55,10 +64,15 @@ def tampil_semua_riwayat():
             jumlah_kembali += 1
         elif aksi == "HAPUS":
             jumlah_hapus += 1
+        elif aksi == "UNDO":
+            jumlah_undo += 1
+
         node = node.next
     print(GARIS)
-    print(f"Ringkasan: TAMBAH {jumlah_tambah} | PINJAM {jumlah_pinjam} | "
-          f"KEMBALI {jumlah_kembali} | HAPUS {jumlah_hapus} | Total {daftar_riwayat.ukuran}")
+    print(f"Ringkasan: TAMBAH {jumlah_tambah} | PINJAM {jumlah_pinjam} | KEMBALI {jumlah_kembali} | "
+          f"HAPUS {jumlah_hapus} | UNDO {jumlah_undo} | "
+          f"Total {daftar_riwayat.ukuran}")
+
 
     # ---------- R3: Tampilkan Riwayat per Buku ----------
  
