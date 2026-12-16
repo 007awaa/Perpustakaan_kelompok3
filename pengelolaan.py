@@ -1,4 +1,5 @@
 from buku import input_wajib, cari_by_kode, konfirmasi
+from riwayat import catat_riwayat, ringkasan_buku
 import buku
 
 
@@ -34,6 +35,9 @@ def update_status_buku(koleksi_buku):
         buku["status"] = status_baru
         print(f"Buku '{buku['judul']}' berhasil {kata_kerja}. "
               f"Status diubah: {status_lama} menjadi {status_baru}.")
+        aksi = "PINJAM" if status_baru == "Dipinjam" else "KEMBALI"
+        catat_riwayat(aksi, buku["kode_buku"], buku["judul"], status_lama, status_baru)   # Tahap 2 (R1)
+
     else:
         print("Perubahan status dibatalkan.")
 
@@ -67,5 +71,7 @@ def hapus_buku(koleksi_buku):
     if konfirmasi("\nYakin ingin menghapus buku ini? (y/n): "):
         koleksi_buku.remove(buku)
         print(f"Buku '{buku['judul']}' dengan kode {buku['kode_buku']} berhasil dihapus dari koleksi.")
+        catat_riwayat("HAPUS", buku["kode_buku"], buku["judul"], ringkasan_buku(buku), "-")   # Tahap 2 (R1)
+
     else:
         print("Penghapusan dibatalkan.")
