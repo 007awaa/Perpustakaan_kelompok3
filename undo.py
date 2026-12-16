@@ -82,5 +82,21 @@ def undo_terakhir(koleksi_buku):
         print(f"Undo berhasil: pengembalian buku '{judul}' dibatalkan. "
               "Status dikembalikan dari Tersedia menjadi Dipinjam.")
         catat_riwayat("UNDO", kode, judul, "Tersedia", "Dipinjam", "KEMBALI")
+        
+        # ---------- U5: Lihat Aksi Terakhir ----------
+ 
+def lihat_aksi_terakhir():
+    print("\n--- LIHAT AKSI TERAKHIR ---")
+    if stack_undo.is_empty():
+        print("Tidak ada aksi yang bisa dibatalkan.")
+        return
+ 
+    entri = stack_undo.peek()
+    print(f"Aksi yang bisa dibatalkan: {stack_undo.size()}")
+    if entri["aksi"] in ("PINJAM", "KEMBALI"):
+        print(f"Aksi terakhir: {entri['aksi']} buku {entri['kode_buku']} (status lama: {entri['data_pulih']})")
+    else:
+        print(f"Aksi terakhir: {entri['aksi']} buku {entri['kode_buku']}")
+
 
 
