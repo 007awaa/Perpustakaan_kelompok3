@@ -1,4 +1,8 @@
- # ---------- U1: class Stack (LIFO) ----------
+from inti import cari_by_kode, hapus_dari_koleksi, sisipkan_ke_koleksi, ubah_status
+from riwayat import catat_riwayat, ringkasan_buku
+ 
+ 
+# ---------- U1: class Stack (LIFO) ----------
 
 class Stack:
     """Stack buatan sendiri. Elemen terakhir di list = top (aksi paling baru)."""
@@ -36,3 +40,47 @@ def rekam_undo(aksi, kode_buku, data_pulih, posisi=None):
     if posisi is not None:
         entri["posisi"] = posisi
     stack_undo.append(entri)
+
+# ---------- U3 dan U4: Undo Aksi Terakhir ----------
+ 
+def undo_terakhir(koleksi_buku):
+    print("\n--- UNDO AKSI TERAKHIR ---")
+    if stack_undo.is_empty():
+        print("Tidak ada aksi yang bisa dibatalkan.")
+        return
+ 
+    entri = stack_undo.pop()
+    aksi = entri["aksi"]
+    kode = entri["kode_buku"]
+ 
+    if aksi == "HAPUS":
+        # sisipkan salinan buku kembali di posisi semula
+        buku = entri["data_pulih"]
+        sisipkan_ke_koleksi(koleksi_buku, buku, entri["posisi"])
+        print(f"Undo berhasil: buku '{buku['judul']}' dikembalikan ke koleksi.")
+        catat_riwayat("UNDO", kode, buku["judul"], "-", ringkasan_buku(buku), "HAPUS")
+        return
+ 
+    buku = cari_by_kode(koleksi_buku, kode)
+    if buku is None:
+        print(f"Undo gagal: buku dengan kode '{kode}' tidak ditemukan dalam koleksi.")
+        return
+    judul = buku["judul"]
+ 
+    if aksi == "TAMBAH":
+        ringkasan = ringkasan_buku(buku)
+        hapus_dari_koleksi(koleksi_buku, buku)
+        print(f"Undo berhasil: penambahan buku '{judul}' dibatalkan.")
+        catat_riwayat("UNDO", kode, judul, ringkasan, "-", "TAMBAH")
+    elif aksi == "PINJAM":
+        ubah_status(buku, entri["data_pulih"])
+        print(f"Undo berhasil: peminjaman buku '{judul}' dibatalkan. "
+              "Status dikembalikan dari Dipinjam menjadi Tersedia.")
+        catat_riwayat("UNDO", kode, judul, "Dipinjam", "Tersedia", "PINJAM")
+    elif aksi == "KEMBALI":
+        ubah_status(buku, entri["data_pulih"])
+        print(f"Undo berhasil: pengembalian buku '{judul}' dibatalkan. "
+              "Status dikembalikan dari Tersedia menjadi Dipinjam.")
+        catat_riwayat("UNDO", kode, judul, "Tersedia", "Dipinjam", "KEMBALI")
+
+
