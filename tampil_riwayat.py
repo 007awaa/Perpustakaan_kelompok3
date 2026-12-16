@@ -3,7 +3,7 @@
 # Catatan : memakai input_wajib dan potong_teks dari buku.py, dan daftar_riwayat dari riwayat.py.
 #           Semua tampilan menelusuri linked list langsung (tanpa menyalin ke list lain).
  
-from buku import potong_teks
+from buku import input_wajib, potong_teks
 from riwayat import daftar_riwayat
  
 GARIS = "-" * 110
@@ -25,7 +25,14 @@ def cetak_baris_riwayat(catatan):
           f"{potong_teks(catatan['nilai_baru'], 19):<20}")
  
  
+Ganti dengan:
+def kode_sama(kode_a, kode_b):
+    """Cocokkan kode secara utuh dan tidak case sensitive (sama seperti cari_by_kode di F3)."""
+    return kode_a.lower() == kode_b.lower()
+ 
+ 
 # ---------- R2: Tampilkan Seluruh Riwayat ----------
+
  
 def tampil_semua_riwayat():
     print("\n--- RIWAYAT BUKU ---")
@@ -53,4 +60,38 @@ def tampil_semua_riwayat():
     print(GARIS)
     print(f"Ringkasan: TAMBAH {jumlah_tambah} | PINJAM {jumlah_pinjam} | "
           f"KEMBALI {jumlah_kembali} | HAPUS {jumlah_hapus} | Total {daftar_riwayat.ukuran}")
+
+    # ---------- R3: Tampilkan Riwayat per Buku ----------
+ 
+def hitung_riwayat_kode(kode):
+    """Hitung jumlah catatan untuk satu kode buku (traversal, tanpa menyimpan ke list)."""
+    jumlah = 0
+    node = daftar_riwayat.head
+    while node is not None:
+        if kode_sama(node.data["kode_buku"], kode):
+            jumlah += 1
+        node = node.next
+    return jumlah
+
+ 
+def tampil_riwayat_per_buku():
+    print("\n--- RIWAYAT PER BUKU ---")
+    kode = input_wajib("Masukkan kode buku: ")
+    if kode is None:
+        return
+ 
+    jumlah = hitung_riwayat_kode(kode)
+    if jumlah == 0:
+        print(f"\nTidak ada riwayat untuk buku dengan kode '{kode}'.")
+        return
+ 
+    print(f"\nMenampilkan {jumlah} riwayat untuk buku {kode}.")
+    cetak_header_tabel()
+    node = daftar_riwayat.head
+    while node is not None:
+        if kode_sama(node.data["kode_buku"], kode):
+            cetak_baris_riwayat(node.data)
+        node = node.next
+    print(GARIS)
+
 
