@@ -1,7 +1,8 @@
 from collections import deque
  
 from buku import input_wajib
-from inti import cari_by_kode
+from inti import cari_by_kode, ubah_status
+from riwayat import catat_riwayat
 from undo import kosongkan_undo
  
  
@@ -99,3 +100,58 @@ def pesan_buku(koleksi_buku):
  
     # Q5: antrean berubah, jadi stack undo dikosongkan (tidak direkam sebagai entri undo)
     kosongkan_undo()
+
+    # ---------- Q4: Layani Pemesan (Pinjamkan dari Antrean) ----------
+ 
+def minta_pilihan_layani():
+    """Minta pilihan y / t / n sampai valid."""
+    while True:
+        pilihan = input("Pilihan (y = pinjamkan, t = pemesan tidak jadi, n = kembali): ").strip().lower()
+        if pilihan in ("y", "t", "n"):
+            return pilihan
+        print("  [!] Ketik 'y', 't', atau 'n'.")
+ 
+ 
+def layani_pemesan(koleksi_buku):
+    print("\n--- LAYANI PEMESAN ---")
+    if len(koleksi_buku) == 0:
+        print("Belum ada buku dalam koleksi.")
+        return
+ 
+    kode = input_wajib("Masukkan kode buku: ")
+    if kode is None:
+        return
+ 
+    buku = cari_by_kode(koleksi_buku, kode)
+    if buku is None:
+        print(f"\nBuku dengan kode '{kode}' tidak ditemukan dalam koleksi.")
+        return
+ 
+    # periksa antrean dan status SEBELUM front() dan dequeue()
+    if jumlah_pemesan(buku["kode_buku"]) == 0:
+        print(f"\nTidak ada pemesan untuk buku '{buku['judul']}'.")
+        return
+    if buku["status"] != "Tersedia":
+        print(f"\nBuku '{buku['judul']}' masih berstatus Dipinjam. "
+              "Pemesan baru bisa dilayani setelah buku dikembalikan.")
+        return
+ 
+    antrean = antrean_pemesanan[buku["kode_buku"]]
+    pemesan = antrean.front()   # hanya melihat, belum mengeluarkan
+    print(f"\nPemesan terdepan: no. pesan {pemesan['no_pesan']}, nama {pemesan['nama_pemesan']}")
+    pilihan = minta_pilihan_layani()
+ 
+    if pilihan == "y":
+        antrean.dequeue()
+        ubah_status(buku, "Dipinjam")   # fungsi inti, bukan F4 (tidak merekam undo)
+        print(f"Buku '{buku['judul']}' dipinjamkan kepada {pemesan['nama_pemesan']} "
+              f"(no. pesan {pemesan['no_pesan']}). Status diubah: Tersedia menjadi Dipinjam.")
+        catat_riwayat("PINJAM_ANTREAN", buku["kode_buku"], buku["judul"], "Tersedia", "Dipinjam")
+        kosongkan_undo()   # Q5: antrean berubah, stack undo dikosongkan
+    elif pilihan == "t":
+        antrean.dequeue()   # hanya mengeluarkan pemesan; status, riwayat, dan stack undo tidak berubah
+        print(f"Pemesan {pemesan['nama_pemesan']} dikeluarkan dari antrean (tidak jadi).")
+    else:
+        print(f"Proses dibatalkan. Pemesan {pemesan['nama_pemesan']} tetap berada di urutan terdepan.")
+
+
