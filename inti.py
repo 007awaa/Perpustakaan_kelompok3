@@ -1,4 +1,4 @@
- 
+
 def cari_by_kode(koleksi_buku, kode):
     """Cari satu buku berdasarkan kode (tidak case sensitive). Return dict atau None."""
     for buku in koleksi_buku:
