@@ -113,5 +113,4 @@ def lihat_aksi_terakhir():
     else:
         print(f"Aksi terakhir: {entri['aksi']} buku {entri['kode_buku']}")
 
-
-
+stack_undo = Stack()
