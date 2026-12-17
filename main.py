@@ -3,7 +3,7 @@ from pencarian import cari_buku, filter_buku_by_genre
 from pengelolaan import update_status_buku, hapus_buku
 from tampil_riwayat import tampil_semua_riwayat, tampil_riwayat_per_buku, tampil_riwayat_terbaru
 from undo import undo_terakhir, lihat_aksi_terakhir
-from antrean import pesan_buku
+from antrean import pesan_buku, layani_pemesan
 
 
 
@@ -25,12 +25,13 @@ def tampilkan_menu():
     print("10. Undo Aksi Terakhir")
     print("11. Lihat Aksi Terakhir")
     print("12. Pesan Buku (Antrean)")
+    print("13. Layani Pemesan")
     print("0. Keluar")
     print("-" * 40)
 def menu_utama():
     while True:
         tampilkan_menu()
-        pilihan = input("Pilih menu [0-12]: ").strip()
+        pilihan = input("Pilih menu [0-13]: ").strip()
 
         if pilihan == "1":
             tambah_buku(koleksi_buku)
@@ -57,11 +58,13 @@ def menu_utama():
         elif pilihan == "12":
             pesan_buku(koleksi_buku)
             tampil_riwayat_terbaru()
+        elif pilihan == "13":
+            layani_pemesan(koleksi_buku)
         elif pilihan == "0":
             print("\nTerima kasih. Program selesai.")
             break
         else:
-            print("\n[!] Pilihan tidak valid. Masukkan angka 0 sampai 12.")
+            print("\n[!] Pilihan tidak valid. Masukkan angka 0 sampai 13.")
 
 
 if __name__ == "__main__":
