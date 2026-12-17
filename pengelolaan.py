@@ -87,8 +87,8 @@ def hapus_buku(koleksi_buku):
     print(f"Status    : {buku['status']}")
     
     if konfirmasi("\nYakin ingin menghapus buku ini? (y/n): "):
-        catat_riwayat(aksi, buku["kode_buku"], buku["judul"], status_lama, status_baru)   # Tahap 2 (R1)
-        rekam_undo(aksi, buku["kode_buku"], status_lama)                                   # Tahap 3 (U2)
+        salinan = dict(buku)
+        posisi= hapus_dari_koleksi(koleksi_buku,buku)
 
         print(f"Buku '{buku['judul']}' dengan kode {buku['kode_buku']} berhasil dihapus dari koleksi.")
         catat_riwayat("HAPUS", buku["kode_buku"], buku["judul"], ringkasan_buku(buku), "-")   # Tahap 2 (R1)
