@@ -31,6 +31,11 @@ class Stack:
     def size(self):
         return len(self._data)
 
+    def clear(self):
+        """Kosongkan stack (dipakai Tahap 4 saat antrean berubah)."""
+        self._data = []
+
+
  # ---------- U2: Rekam Aksi Otomatis ----------
  
 def rekam_undo(aksi, kode_buku, data_pulih, posisi=None):
@@ -39,7 +44,13 @@ def rekam_undo(aksi, kode_buku, data_pulih, posisi=None):
     entri = {"aksi": aksi, "kode_buku": kode_buku, "data_pulih": data_pulih}
     if posisi is not None:
         entri["posisi"] = posisi
-    stack_undo.append(entri)
+    stack_undo.push(entri)
+ 
+ 
+def kosongkan_undo():
+    """Kosongkan stack undo (dipanggil saat antrean pemesanan berubah, Tahap 4)."""
+    stack_undo.clear()
+
 
 # ---------- U3 dan U4: Undo Aksi Terakhir ----------
  
