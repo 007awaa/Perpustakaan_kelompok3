@@ -154,4 +154,28 @@ def layani_pemesan(koleksi_buku):
     else:
         print(f"Proses dibatalkan. Pemesan {pemesan['nama_pemesan']} tetap berada di urutan terdepan.")
 
-
+# ---------- Q6: Lihat Antrean Pemesanan ----------
+ 
+def lihat_antrean(koleksi_buku):
+    print("\n--- ANTREAN PEMESANAN ---")
+    ada_antrean = False
+ 
+    for kode_buku, antrean in antrean_pemesanan.items():
+        if antrean.is_empty():
+            continue   # buku dengan antrean kosong tidak ditampilkan
+        ada_antrean = True
+        buku = cari_by_kode(koleksi_buku, kode_buku)
+        judul = buku["judul"] if buku is not None else "(buku tidak ditemukan)"
+        status = buku["status"] if buku is not None else "-"
+ 
+        print(f"\nBuku: '{judul}' ({kode_buku}, status {status}, menunggu {antrean.size()})")
+        print("-" * 50)
+        print(f"{'Posisi':<8}{'No. Pesan':<12}{'Nama Pemesan':<30}")
+        print("-" * 50)
+        for posisi, pemesan in enumerate(antrean.to_list(), start=1):
+            print(f"{posisi:<8}{pemesan['no_pesan']:<12}{pemesan['nama_pemesan']:<30}")
+        print("-" * 50)
+        print(f"Berikutnya: {antrean.front()['nama_pemesan']}.")
+ 
+    if not ada_antrean:
+        print("Belum ada antrean pemesanan.")
