@@ -2,6 +2,7 @@ from buku import input_wajib, cari_by_kode, konfirmasi
 from inti import ubah_status, hapus_dari_koleksi
 from riwayat import catat_riwayat, ringkasan_buku
 from undo import rekam_undo
+from antrean import jumlah_pemesan, bisa_dipinjam_langsung
 import buku
 
 def update_status_buku(koleksi_buku):
@@ -37,6 +38,10 @@ def update_status_buku(koleksi_buku):
         print(f"Buku '{buku['judul']}' berhasil {kata_kerja}. "
               f"Status diubah: {status_lama} menjadi {status_baru}.")
         aksi = "PINJAM" if status_baru == "Dipinjam" else "KEMBALI"
+        if aksi == "KEMBALI" and jumlah_pemesan(buku["kode_buku"]) > 0:
+            print(f"Buku '{buku['judul']}' memiliki {jumlah_pemesan(buku['kode_buku'])} "
+                  "pemesan di antrean. Gunakan menu Layani pemesan.")
+
         catat_riwayat(aksi, buku["kode_buku"], buku["judul"], status_lama, status_baru)   # Tahap 2 (R1)
         rekam_undo(aksi, buku["kode_buku"], status_lama)                                   # Tahap 3 (U2)
 
@@ -65,6 +70,17 @@ def hapus_buku(koleksi_buku):
             print("Pastikan buku dikembalikan terlebih dahulu sebelum dihapus dari koleksi.")
             return
     
+    if buku["status"] == "Tersedia" and not bisa_dipinjam_langsung(buku):
+        print(f"\nBuku '{buku['judul']}' tidak dapat dipinjam langsung karena memiliki "
+              f"{jumlah_pemesan(buku['kode_buku'])} pemesan di antrean. Gunakan menu Layani pemesan.")
+        return
+ 
+    if jumlah_pemesan(buku["kode_buku"]) > 0:
+        print(f"\nBuku '{buku['judul']}' tidak dapat dihapus karena masih memiliki "
+              f"{jumlah_pemesan(buku['kode_buku'])} pemesan di antrean. "
+              "Layani atau keluarkan pemesan terlebih dahulu.")
+        return
+ 
     print(f"\nJudul     : {buku['judul']}")
     print(f"Pengarang : {buku['pengarang']}")
     print(f"Genre     : {buku['genre']}")
