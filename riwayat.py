@@ -32,7 +32,7 @@ class DaftarRiwayat:
 
 daftar_riwayat = DaftarRiwayat()
 
-AKSI_VALID = ("TAMBAH", "PINJAM", "KEMBALI", "HAPUS")
+AKSI_VALID = ("TAMBAH", "PINJAM", "KEMBALI", "HAPUS", "UNDO", "PINJAM_ANTREAN")
 
 def ringkasan_buku(buku):
     """Ringkasan 'genre; tahun terbit' untuk nilai_lama / nilai_baru."""
