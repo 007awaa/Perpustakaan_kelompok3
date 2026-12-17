@@ -48,7 +48,7 @@ def tampil_semua_riwayat():
         return
  
     jumlah_tambah = jumlah_pinjam = jumlah_kembali = jumlah_hapus = 0
-    jumlah_undo = 0
+    jumlah_undo = jumlah_pinjam_antrean = 0
 
     cetak_header_tabel()
     # traversal dari head (paling lama) sampai ujung (paling baru)
@@ -66,11 +66,13 @@ def tampil_semua_riwayat():
             jumlah_hapus += 1
         elif aksi == "UNDO":
             jumlah_undo += 1
+        elif aksi == "PINJAM_ANTREAN":
+            jumlah_pinjam_antrean += 1
 
         node = node.next
     print(GARIS)
     print(f"Ringkasan: TAMBAH {jumlah_tambah} | PINJAM {jumlah_pinjam} | KEMBALI {jumlah_kembali} | "
-          f"HAPUS {jumlah_hapus} | UNDO {jumlah_undo} | "
+          f"HAPUS {jumlah_hapus} | UNDO {jumlah_undo} | PINJAM_ANTREAN {jumlah_pinjam_antrean} | "
           f"Total {daftar_riwayat.ukuran}")
 
 
