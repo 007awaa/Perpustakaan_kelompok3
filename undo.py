@@ -32,8 +32,12 @@ class Stack:
         return len(self._data)
 
     def clear(self):
-        """Kosongkan stack (dipakai Tahap 4 saat antrean berubah)."""
+        """Kosongkan stack."""
         self._data = []
+
+
+# Membuat objek stack untuk menyimpan riwayat Undo
+stack_undo = Stack()
 
 
  # ---------- U2: Rekam Aksi Otomatis ----------
@@ -93,7 +97,7 @@ def undo_terakhir(koleksi_buku):
         print(f"Undo berhasil: pengembalian buku '{judul}' dibatalkan. "
               "Status dikembalikan dari Tersedia menjadi Dipinjam.")
         catat_riwayat("UNDO", kode, judul, "Tersedia", "Dipinjam", "KEMBALI")
-        
+
         # ---------- U5: Lihat Aksi Terakhir ----------
  
 def lihat_aksi_terakhir():
